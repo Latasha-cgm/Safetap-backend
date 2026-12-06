@@ -1,0 +1,12 @@
+﻿spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/safetap
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:safetap}
+    password: ${DB_PASSWORD:safetap_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false

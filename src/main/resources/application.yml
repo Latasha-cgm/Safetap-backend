@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: safetap-backend
+  datasource:
+    url: jdbc:h2:mem:safetap;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+# Risk score thresholds (score is 0-100)
+safetap:
+  risk:
+    medium-threshold: 30   # >= this -> OTP step-up
+    high-threshold: 70     # >= this -> transaction held
